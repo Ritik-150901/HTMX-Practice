@@ -1,0 +1,25 @@
+body { font-family: system-ui, sans-serif; background: #f7f7f9; margin: 0; }
+.container { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+.header-row { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 1.5rem; }
+
+.product-table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; }
+.product-table th, .product-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e5ea; }
+.product-table th { background: #efeff4; font-size: 0.85rem; text-transform: uppercase; color: #555; }
+.actions { display: flex; gap: 6px; }
+
+.btn { border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 0.9rem; background: #e5e5ea; }
+.btn-primary { background: #3b82f6; color: #fff; }
+.btn-secondary { background: #d1d1d6; }
+.btn-danger { background: #ef4444; color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 0.85rem; }
+
+.product-form { display: flex; gap: 8px; align-items: flex-start; }
+.form-field { display: flex; flex-direction: column; }
+.form-field input { padding: 6px 8px; border: 1px solid #d1d1d6; border-radius: 6px; }
+.field-error { color: #ef4444; font-size: 0.75rem; min-height: 1em; }
+
+.login-container { max-width: 360px; }
+.login-container .form-field { margin-bottom: 12px; }
+.hint { color: #777; font-size: 0.85rem; margin-top: 16px; }
+.inline-form { display: inline; }

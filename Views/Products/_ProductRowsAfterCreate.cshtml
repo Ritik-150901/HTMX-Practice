@@ -1,0 +1,6 @@
+@model IEnumerable<ProductApp.Models.Product>
+@* Main content -> swapped into #product-rows (the form's hx-target) *@
+@await Html.PartialAsync("_ProductRows", Model)
+
+@* Out-of-band swap: clears the add-product row back to empty, independent of hx-target above *@
+<tr id="new-product-row" hx-swap-oob="true"></tr>

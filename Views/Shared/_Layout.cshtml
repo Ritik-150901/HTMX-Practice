@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ProductApp</title>
+    <link rel="stylesheet" href="~/site.css" />
+
+    <!--
+        htmx 4.0.0 was released 2026-08-28. Its npm "latest" tag still points
+        to the 2.x line during the transition period, so pin the version
+        explicitly rather than using an unversioned URL.
+    -->
+    <script src="https://unpkg.com/htmx.org@4.0.0" crossorigin="anonymous"></script>
+    <script>
+        // htmx 4 makes attribute inheritance explicit by default (it was implicit
+        // in 2.x). This app doesn't rely on inherited hx-* attributes anywhere —
+        // every element sets its own hx-target/hx-swap — so no config needed here.
+    </script>
+</head>
+<body>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

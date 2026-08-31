@@ -1,0 +1,2 @@
+wwwroot\site.css
+D:\Projects\ProductApp\wwwroot\site.css

@@ -1,0 +1,13 @@
+@model IEnumerable<ProductApp.Models.Product>
+
+@if (!Model.Any())
+{
+    <tr id="empty-row"><td colspan="4">No products yet.</td></tr>
+}
+else
+{
+    foreach (var product in Model)
+    {
+        @await Html.PartialAsync("_ProductRow", product)
+    }
+}

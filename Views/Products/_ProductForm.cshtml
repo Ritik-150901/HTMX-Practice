@@ -1,0 +1,114 @@
+@model ProductApp.Models.Product
+
+@{
+    bool isEdit = Model.Id != 0;
+}
+
+<tr id="@(isEdit ? $"product-row-{Model.Id}" : "new-product-row")">
+    <td colspan="4">
+
+        @if (isEdit)
+        {
+            <form class="product-form"
+                  hx-put="/Products/@Model.Id"
+                  hx-target="#product-row-@Model.Id"
+                  hx-swap="outerHTML">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-field">
+                    <input asp-for="Name"
+                           placeholder="Product name" />
+
+                    <span asp-validation-for="Name"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           placeholder="Price" />
+
+                    <span asp-validation-for="Price"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <input asp-for="Stock"
+                           type="number"
+                           placeholder="Stock" />
+
+                    <span asp-validation-for="Stock"
+                          class="field-error"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm">
+                    Save
+                </button>
+
+                <button type="button"
+                        class="btn btn-sm"
+                        hx-get="/Products/@Model.Id/Row"
+                        hx-target="#product-row-@Model.Id"
+                        hx-swap="outerHTML">
+                    Cancel
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <form class="product-form"
+                  hx-post="/Products"
+                  hx-target="#product-rows"
+                  hx-swap="innerHTML">
+
+                @Html.AntiForgeryToken()
+
+                <div class="form-field">
+                    <input asp-for="Name"
+                           placeholder="Product name" />
+
+                    <span asp-validation-for="Name"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           placeholder="Price" />
+
+                    <span asp-validation-for="Price"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-field">
+                    <input asp-for="Stock"
+                           type="number"
+                           placeholder="Stock" />
+
+                    <span asp-validation-for="Stock"
+                          class="field-error"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm">
+                    Save
+                </button>
+
+                <button type="button"
+                        class="btn btn-sm"
+                        onclick="document.getElementById('new-product-row').remove()">
+                    Cancel
+                </button>
+
+            </form>
+        }
+
+    </td>
+</tr>

@@ -1,0 +1,33 @@
+@model ProductApp.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="container login-container">
+    <h1>Log in</h1>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <p class="field-error">@Model.Error</p>
+    }
+
+    <form asp-controller="Account" asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" autofocus />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+
+        <div class="form-field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <p class="hint">Demo credentials: <code>admin / password123</code></p>
+</div>

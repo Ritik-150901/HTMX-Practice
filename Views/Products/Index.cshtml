@@ -1,0 +1,38 @@
+@model IEnumerable<ProductApp.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container">
+    <div class="header-row">
+        <h1>Products</h1>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-secondary">Log out</button>
+        </form>
+    </div>
+
+    <button class="btn btn-primary"
+            hx-get="/Products/CreateForm"
+            hx-target="#new-product-row"
+            hx-swap="outerHTML">
+        + Add Product
+    </button>
+
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th style="width:1%">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="product-rows">
+            @await Html.PartialAsync("_ProductRows", Model)
+        </tbody>
+        <tbody>
+            <tr id="new-product-row"></tr>
+        </tbody>
+    </table>
+</div>

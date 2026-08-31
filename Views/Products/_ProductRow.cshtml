@@ -1,0 +1,29 @@
+@model ProductApp.Models.Product
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    // DELETE has no <form> body for htmx to pull the token from automatically,
+    // so we fetch it explicitly and send it as a header instead.
+    var afToken = Antiforgery.GetAndStoreTokens(ViewContext.HttpContext).RequestToken;
+}
+
+<tr id="product-row-@Model.Id">
+    <td>@Model.Name</td>
+    <td>@Model.Price.ToString("C")</td>
+    <td>@Model.Stock</td>
+    <td class="actions">
+        <button class="btn btn-sm"
+                hx-get="/Products/@Model.Id/EditForm"
+                hx-target="#product-row-@Model.Id"
+                hx-swap="outerHTML">
+            Edit
+        </button>
+        <button class="btn btn-sm btn-danger"
+                hx-delete="/Products/@Model.Id"
+                hx-target="#product-row-@Model.Id"
+                hx-swap="outerHTML"
+                hx-headers='{"RequestVerificationToken": "@afToken"}'
+                hx-confirm="Delete this product?">
+            Delete
+        </button>
+    </td>
+</tr>
